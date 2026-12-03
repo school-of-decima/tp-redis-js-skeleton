@@ -1,7 +1,7 @@
 const { exit } = require('process');
 const redis = require('redis');
 const colors = require('colors');
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
 (async () => {
     const client = redis.createClient({url: process.env.REDIS_URL});
@@ -32,6 +32,6 @@ require('dotenv').config();
         console.log(error);
     }
     console.log(`👋 Closing redis`.gray);
-    client.quit();
+    await client.close();
     exit(0);
 })();
